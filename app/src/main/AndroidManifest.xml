@@ -20,7 +20,8 @@
             </intent-filter>
         </activity>
            android:name=".ApiSettingsActivity">
-
+        </activity>
+        
     </application>
 
 </manifest>
