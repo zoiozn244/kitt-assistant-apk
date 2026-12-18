@@ -11,17 +11,17 @@
         android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
         android:icon="@drawable/logo">
 
-        <activity
-            android:name=".MainActivity"
+        <activity android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-           android:name=".ApiSettingsActivity">
-        </activity>
-        
+
+        <activity android:name=".ApiSettingsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
