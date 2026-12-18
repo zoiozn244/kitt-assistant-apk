@@ -6,6 +6,15 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
+private const val PREFS_NAME = "ai_prefs"
+private const val KEY_API = "api_key"
+
+private fun Context.getSavedApiKey(): String = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_API, "") ?: ""
+
+private fun Context.saveApiKey(key: String) {
+    getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(KEY_API, key).apply()
+}
+
 class ApiSettingsActivity : AppCompatActivity() {
 
     private lateinit var etApiKey: EditText
@@ -15,11 +24,9 @@ class ApiSettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_api_settings)
 
-        // Assumindo que exista um layout activity_api_settings
-         etApiKey = findViewById(R.id.etApiKey)
+        etApiKey = findViewById(R.id.etApiKey)
         btnSave = findViewById(R.id.btnSave)
 
-        // Carrega a chave atual, se houver
         val currentKey = getSavedApiKey()
         etApiKey.setText(currentKey)
 
@@ -27,7 +34,7 @@ class ApiSettingsActivity : AppCompatActivity() {
             val newKey = etApiKey.text.toString()
             saveApiKey(newKey)
             Toast.makeText(this, "API Key salva com sucesso!", Toast.LENGTH_SHORT).show()
-            finish() // Volta para a tela anterior
+            finish()
         }
     }
 }
