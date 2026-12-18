@@ -5,6 +5,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.content.Context
+import com.example.kittassistent.R
 
 private const val PREFS_NAME = "ai_prefs"
 private const val KEY_API = "api_key"
