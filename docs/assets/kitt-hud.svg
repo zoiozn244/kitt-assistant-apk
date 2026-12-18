@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Painel conceitual KITT Assistant</title>
+  <desc id="desc">Painel futurista com indicadores de sistema, canal de voz e estado do assistente.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#080b12"/></linearGradient>
+    <linearGradient id="red" x1="0" x2="1"><stop stop-color="#ff1738" stop-opacity="0"/><stop offset=".5" stop-color="#ff425b"/><stop offset="1" stop-color="#ff1738" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8ea3c2" stroke-opacity=".055"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="1" y="1" width="1198" height="428" rx="24" fill="url(#panel)" stroke="#293449" stroke-width="2"/>
+  <rect x="2" y="2" width="1196" height="426" rx="23" fill="url(#grid)"/>
+  <path d="M24 68H1176" stroke="#334155"/>
+  <circle cx="36" cy="36" r="6" fill="#ff334e"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle>
+  <text x="54" y="41" fill="#f8fafc" font-family="Consolas, monospace" font-size="16" letter-spacing="2">KITT / ASSISTANT CONSOLE</text>
+  <text x="1013" y="41" fill="#ff7284" font-family="Consolas, monospace" font-size="13">PROTOTYPE MODE</text>
+  <g font-family="Consolas, monospace">
+    <rect x="28" y="92" width="270" height="292" rx="14" fill="#0c121c" stroke="#2c394d"/>
+    <text x="52" y="125" fill="#718198" font-size="12" letter-spacing="2">SYSTEM STATUS</text>
+    <circle cx="62" cy="166" r="5" fill="#ff4058" filter="url(#glow)"/><text x="80" y="171" fill="#dbe4ef" font-size="15">INTERFACE</text><text x="230" y="171" fill="#fb7185" font-size="12">READY</text>
+    <path d="M52 192H274" stroke="#253246"/>
+    <circle cx="62" cy="220" r="5" fill="#f59e0b"/><text x="80" y="225" fill="#dbe4ef" font-size="15">VOICE INPUT</text><text x="220" y="225" fill="#fbbf24" font-size="12">PENDING</text>
+    <path d="M52 246H274" stroke="#253246"/>
+    <circle cx="62" cy="274" r="5" fill="#f59e0b"/><text x="80" y="279" fill="#dbe4ef" font-size="15">AI LINK</text><text x="220" y="279" fill="#fbbf24" font-size="12">PENDING</text>
+    <path d="M52 300H274" stroke="#253246"/><text x="52" y="340" fill="#536176" font-size="11">BUILD  /  ANDROID  /  KOTLIN</text>
+
+    <rect x="318" y="92" width="548" height="292" rx="14" fill="#0c121c" stroke="#5a2632"/>
+    <text x="344" y="125" fill="#718198" font-size="12" letter-spacing="2">VOICE CHANNEL</text>
+    <text x="344" y="163" fill="#f8fafc" font-family="Arial, sans-serif" font-size="22" font-weight="700">O assistente está evoluindo.</text>
+    <text x="344" y="190" fill="#8998ad" font-family="Arial, sans-serif" font-size="13">A captura de áudio ainda não está conectada.</text>
+    <path d="M344 265H840" stroke="#ff1738" stroke-opacity=".18"/>
+    <g fill="#ff4058" filter="url(#glow)">
+      <rect x="376" y="243" width="7" height="44" rx="3"><animate attributeName="height" values="18;44;24;38;18" dur="1.7s" repeatCount="indefinite"/><animate attributeName="y" values="256;243;253;246;256" dur="1.7s" repeatCount="indefinite"/></rect>
+      <rect x="406" y="228" width="7" height="74" rx="3"><animate attributeName="height" values="34;74;48;66;34" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="248;228;241;232;248" dur="1.4s" repeatCount="indefinite"/></rect>
+      <rect x="436" y="237" width="7" height="56" rx="3"><animate attributeName="height" values="24;56;42;30;24" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="253;237;244;250;253" dur="1.9s" repeatCount="indefinite"/></rect>
+      <rect x="466" y="218" width="7" height="94" rx="3"><animate attributeName="height" values="46;94;58;84;46" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="242;218;236;223;242" dur="1.6s" repeatCount="indefinite"/></rect>
+      <rect x="496" y="233" width="7" height="64" rx="3"><animate attributeName="height" values="28;64;50;36;28" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="251;233;240;247;251" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="526" y="243" width="7" height="44" rx="3"><animate attributeName="height" values="20;44;32;40;20" dur="1.8s" repeatCount="indefinite"/><animate attributeName="y" values="255;243;249;245;255" dur="1.8s" repeatCount="indefinite"/></rect>
+      <rect x="556" y="226" width="7" height="78" rx="3"><animate attributeName="height" values="38;78;56;72;38" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="246;226;237;229;246" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="586" y="236" width="7" height="58" rx="3"><animate attributeName="height" values="28;58;42;52;28" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="251;236;244;239;251" dur="1.9s" repeatCount="indefinite"/></rect>
+      <rect x="616" y="216" width="7" height="98" rx="3"><animate attributeName="height" values="50;98;64;86;50" dur="1.6s" repeatCount="indefinite"/><animate attributeName="y" values="240;216;233;222;240" dur="1.6s" repeatCount="indefinite"/></rect>
+      <rect x="646" y="235" width="7" height="60" rx="3"><animate attributeName="height" values="26;60;44;52;26" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="252;235;243;239;252" dur="1.4s" repeatCount="indefinite"/></rect>
+      <rect x="676" y="244" width="7" height="42" rx="3"><animate attributeName="height" values="20;42;32;38;20" dur="1.7s" repeatCount="indefinite"/><animate attributeName="y" values="255;244;249;246;255" dur="1.7s" repeatCount="indefinite"/></rect>
+      <rect x="706" y="228" width="7" height="76" rx="3"><animate attributeName="height" values="36;76;50;68;36" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="247;228;241;232;247" dur="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="736" y="238" width="7" height="54" rx="3"><animate attributeName="height" values="26;54;42;34;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="y" values="252;238;244;248;252" dur="1.8s" repeatCount="indefinite"/></rect>
+      <rect x="766" y="220" width="7" height="90" rx="3"><animate attributeName="height" values="44;90;60;82;44" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="243;220;235;224;243" dur="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="796" y="235" width="7" height="60" rx="3"><animate attributeName="height" values="28;60;46;36;28" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="251;235;242;247;251" dur="1.9s" repeatCount="indefinite"/></rect>
+    </g>
+    <rect x="344" y="322" width="100" height="2" fill="url(#red)" filter="url(#glow)"><animate attributeName="x" values="344;740;344" dur="3s" repeatCount="indefinite"/></rect>
+    <text x="344" y="354" fill="#637187" font-size="11">VISUAL CONCEPT  /  NOT AN APP SCREENSHOT</text>
+
+    <rect x="886" y="92" width="286" height="292" rx="14" fill="#0c121c" stroke="#2c394d"/>
+    <text x="912" y="125" fill="#718198" font-size="12" letter-spacing="2">AI PROVIDER</text>
+    <circle cx="1029" cy="215" r="72" fill="#ff1738" fill-opacity=".035" stroke="#ff5267" stroke-opacity=".3" stroke-dasharray="4 8"><animate attributeName="stroke-opacity" values=".16;.55;.16" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1029" cy="215" r="48" fill="#111827" stroke="#ff5267" stroke-opacity=".5"/>
+    <path d="M994 215H1064" stroke="#ff1738" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
+    <circle cx="1029" cy="215" r="6" fill="#ffe1e5" filter="url(#glow)"/>
+    <text x="951" y="318" fill="#dbe4ef" font-size="13">KEY SETUP AVAILABLE</text>
+    <text x="960" y="344" fill="#fbbf24" font-size="11">API CONNECTION PENDING</text>
+  </g>
+</svg>
