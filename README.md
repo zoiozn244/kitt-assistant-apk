@@ -11,7 +11,7 @@
 
 <br />
 
-> 🚘 **KITT Assistant** é um projeto Android em Kotlin para uma interface de assistente de IA. Configure uma chave, veja o provedor identificado e acompanhe o estado do protótipo — a integração de voz e as chamadas reais à IA ainda estão em desenvolvimento.
+> 🚘 **KITT Assistant** é um app Android em Kotlin que transforma fala em uma pergunta para Gemini ou OpenAI e lê a resposta em voz alta. Configure sua chave de API, toque em **Ouvir** e fale em português; o app abre o reconhecedor de voz do dispositivo, consulta o provedor escolhido pelo formato da chave e mostra e pronuncia a resposta.
 
 <p align="center">
   <a href="#-funcionalidades"><img src="https://img.shields.io/badge/FUNCIONALIDADES-171923?style=for-the-badge" alt="Funcionalidades" /></a>
@@ -23,14 +23,14 @@
 <div align="center">
   <img src="docs/assets/kitt-hud.svg" alt="Painel visual conceitual do KITT Assistant, com scanner vermelho animado" width="100%" />
   <br />
-  <sub>◉ PAINEL CONCEITUAL · INTERFACE REAL EM DESENVOLVIMENTO · SEM CAPTURA DE ÁUDIO AINDA</sub>
+  <sub>◉ PAINEL CONCEITUAL · A VOZ USA O RECONHECEDOR DO DISPOSITIVO</sub>
 </div>
 
 <br />
 
 <div align="center">
   <b>◉ SYSTEM STATUS</b> &nbsp; ━━━━━━━━━━━━━ &nbsp; <b>◉ VOICE CHANNEL</b> &nbsp; ━━━━━━━━━━━━━ &nbsp; <b>◉ AI LINK</b><br />
-  <code>READY</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>IN DEVELOPMENT</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>PENDING</code>
+  <code>READY</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>VOICE → TEXT</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <code>GEMINI / OPENAI</code>
 </div>
 
 <br />
@@ -40,9 +40,10 @@
 | Recurso | Estado | O que faz hoje |
 |---|---|---|
 | 🔑 Configuração de chave | ✅ Disponível | Salva e recupera a chave localmente no dispositivo. |
-| 🧭 Identificação do provedor | ✅ Básica | Classifica a chave pelo prefixo (`AIza`, `sk-` ou outro valor preenchido). |
-| 🎙️ Botão “Ouvir” | 🚧 Protótipo | Atualiza o texto da tela; ainda não grava áudio nem envia uma solicitação à IA. |
-| 🤖 Integração com Gemini/OpenAI | 🛠️ Próximo passo | A tela reconhece alguns prefixos, mas as chamadas às APIs ainda não estão implementadas. |
+| 🧭 Identificação do provedor | ✅ Disponível | Reconhece chaves Gemini (`AIza…`/`AQ.…`) e OpenAI (`sk-…`). |
+| 🎙️ Entrada de voz | ✅ Disponível | Solicita permissão de microfone e abre o reconhecedor do Android em português (Brasil). |
+| 🤖 Resposta da IA | ✅ Disponível | Envia a transcrição para Gemini 3.8 Flash ou OpenAI Responses e mostra a resposta. |
+| 🔊 Resposta falada | ✅ Disponível | Lê a resposta usando a síntese de voz do dispositivo. |
 
 ## 🚀 Comece aqui
 
@@ -67,6 +68,9 @@
 2. Abra a pasta no Android Studio e aguarde a sincronização do Gradle.
 3. Execute a configuração **app** em um emulador ou dispositivo Android.
 
+4. Abra **API Key**, salve uma chave Gemini ou OpenAI e permita o acesso ao microfone quando solicitado.
+5. Toque em **Ouvir**, fale e aguarde a transcrição e a resposta.
+
 ## 📦 Gerar o APK
 
 Na raiz do projeto, execute:
@@ -89,18 +93,19 @@ Também é possível baixar o artefato **kitt-overlay-debug-apk** na execução 
 - **Android SDK 34**, com suporte mínimo a **Android 7.0 (API 24)**
 - **AndroidX AppCompat** e **Core KTX**
 - **Material Components** para os componentes visuais
-- **OkHttp** incluído nas dependências; ainda sem chamadas de rede implementadas
+- **OkHttp** para chamadas às APIs Gemini e OpenAI
+- **Reconhecimento de voz** e **TextToSpeech** do Android
 - **GitHub Actions** para gerar o APK de depuração
 
 ## 🔐 Sobre a chave de API
 
-A chave é armazenada nas preferências locais do app (`SharedPreferences`). Esta implementação ainda não usa armazenamento criptografado. Não inclua chaves reais em capturas de tela, commits ou relatórios de erro; a integração com provedores e o tratamento seguro de credenciais precisam ser implementados antes de usar o app com uma chave de produção.
+A chave é armazenada nas preferências locais do app (`SharedPreferences`), sem criptografia nesta versão. A fala reconhecida é enviada ao provedor correspondente à chave; a resposta recebida é exibida e falada pelo dispositivo. O uso da API pode ter cobrança separada do ChatGPT e depende dos créditos/configuração da conta do provedor. Não inclua chaves reais em capturas de tela, commits ou relatórios de erro.
 
 ## 🗺️ Próximos passos
 
-- Implementar captura de áudio e solicitar a permissão em tempo de execução.
-- Conectar a interface a um provedor de IA.
 - Proteger as credenciais armazenadas no dispositivo.
+- Permitir configurar um modelo e endpoints OpenAI compatíveis.
+- Guardar o contexto da conversa entre perguntas.
 - Adicionar uma demonstração visual do app.
 
 ## 🤝 Contribuições

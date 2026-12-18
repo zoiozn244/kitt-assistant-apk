@@ -26,7 +26,7 @@
     <rect x="318" y="92" width="548" height="292" rx="14" fill="#0c121c" stroke="#5a2632"/>
     <text x="344" y="125" fill="#718198" font-size="12" letter-spacing="2">VOICE CHANNEL</text>
     <text x="344" y="163" fill="#f8fafc" font-family="Arial, sans-serif" font-size="22" font-weight="700">O assistente está evoluindo.</text>
-    <text x="344" y="190" fill="#8998ad" font-family="Arial, sans-serif" font-size="13">A captura de áudio ainda não está conectada.</text>
+    <text x="344" y="190" fill="#8998ad" font-family="Arial, sans-serif" font-size="13">Fale em pt-BR; o reconhecedor do dispositivo transcreve a pergunta.</text>
     <path d="M344 265H840" stroke="#ff1738" stroke-opacity=".18"/>
     <g fill="#ff4058" filter="url(#glow)">
       <rect x="376" y="243" width="7" height="44" rx="3"><animate attributeName="height" values="18;44;24;38;18" dur="1.7s" repeatCount="indefinite"/><animate attributeName="y" values="256;243;253;246;256" dur="1.7s" repeatCount="indefinite"/></rect>
@@ -46,7 +46,7 @@
       <rect x="796" y="235" width="7" height="60" rx="3"><animate attributeName="height" values="28;60;46;36;28" dur="1.9s" repeatCount="indefinite"/><animate attributeName="y" values="251;235;242;247;251" dur="1.9s" repeatCount="indefinite"/></rect>
     </g>
     <rect x="344" y="322" width="100" height="2" fill="url(#red)" filter="url(#glow)"><animate attributeName="x" values="344;740;344" dur="3s" repeatCount="indefinite"/></rect>
-    <text x="344" y="354" fill="#637187" font-size="11">VISUAL CONCEPT  /  NOT AN APP SCREENSHOT</text>
+    <text x="344" y="354" fill="#637187" font-size="11">VISUAL CONCEPT  /  RESPONSE REQUIRES A VALID API KEY</text>
 
     <rect x="886" y="92" width="286" height="292" rx="14" fill="#0c121c" stroke="#2c394d"/>
     <text x="912" y="125" fill="#718198" font-size="12" letter-spacing="2">AI PROVIDER</text>
@@ -55,6 +55,6 @@
     <path d="M994 215H1064" stroke="#ff1738" stroke-width="10" stroke-linecap="round" filter="url(#glow)"/>
     <circle cx="1029" cy="215" r="6" fill="#ffe1e5" filter="url(#glow)"/>
     <text x="951" y="318" fill="#dbe4ef" font-size="13">KEY SETUP AVAILABLE</text>
-    <text x="960" y="344" fill="#fbbf24" font-size="11">API CONNECTION PENDING</text>
+    <text x="960" y="344" fill="#fbbf24" font-size="11">REQUIRES YOUR API KEY</text>
   </g>
 </svg>
