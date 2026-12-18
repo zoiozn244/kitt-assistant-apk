@@ -65,6 +65,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun atualizarStatusIa() {
         val apiKey = getSavedApiKey()
-        tvActiveAiStatus.text = "IA Ativa: ${detectarIaAtiva(apiKey)}"
+        tvActiveAiStatus.text = "IA Ativa: ${detectaIaAtiva(apiKey)}"
     }
 }
