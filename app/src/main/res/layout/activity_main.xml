@@ -1,66 +1,50 @@
-&lt;!-- res/layout/activity_main.xml --&gt;
-&lt;?xml version="1.0" encoding="utf-8"?&gt;
-&lt;androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000"
-    android:padding="20dp"&gt;
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    &lt;TextView
-        android:id="@+id/tvActiveAiStatus"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="IA Ativa: Nenhuma configurada"
-        android:textColor="#00E676"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnApiKeyConfig"
-        app:layout_constraintTop_toTopOf="@id/btnApiKeyConfig"
-        app:layout_constraintBottom_toBottomOf="@id/btnApiKeyConfig" /&gt;
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    &lt;com.google.android.material.button.MaterialButton
-        android:id="@+id/btnApiKeyConfig"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="API Key"
-        android:textColor="#FFFFFF"
-        app:icon="@android:drawable/ic_menu_manage"
-        app:iconTint="#FFFFFF"
-        app:strokeColor="#444444"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" /&gt;
-
-    &lt;LinearLayout
-        android:id="@+id/mainContentContainer"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:orientation="vertical"
-        app:layout_constraintTop_toBottomOf="@id/btnApiKeyConfig"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"&gt;
-
-        &lt;TextView
-            android:id="@+id/tvResultado"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/tvActiveAiStatus"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="Aguardando..."
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" /&gt;
+            android:layout_weight="1"
+            android:text="IA Ativa: Inicializando..."
+            android:textColor="#00E676"
+            android:textSize="14sp" />
 
-        &lt;Button
-            android:id="@+id/btnOuvir"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnApiKeyConfig"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ouvir" /&gt;
-    &lt;/LinearLayout&gt;
+            android:text="API Key"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
 
-&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+    <TextView
+        android:id="@+id/tvResultado"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="Pressione o botão para falar"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOuvir"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ouvir" />
+
+</LinearLayout>
