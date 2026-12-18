@@ -1,6 +1,5 @@
-package com.example.kittassistent
+package com.example.kittassistant
 
-import com.example.kittassistent.R
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -28,7 +27,7 @@ class ApiSettingsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_api_settings)
 
         etApiKey = findViewById(R.id.etApiKey)
-        btnSave = findViewById(R.id.btnSave)
+        btnSave = findViewById(R.id.btnSaveApiKey)
 
         val currentKey = getSavedApiKey()
         etApiKey.setText(currentKey)
