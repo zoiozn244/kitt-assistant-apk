@@ -1,5 +1,6 @@
 package com.example.kittassistant
 
+import com.example.kittassistant.R
 import android.Manifest
 import android.content.Context
 import android.content.Intent
