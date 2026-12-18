@@ -1,0 +1,51 @@
+&lt;!-- res/layout/activity_api_settings.xml --&gt;
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical"
+    android:padding="24dp"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Configuração de API Key"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvSettingsActiveAi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="IA Ativa: Nenhuma configurada"
+        android:textColor="#00E676"
+        android:textSize="14sp" /&gt;
+
+    &lt;com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint="Cole sua API Key"
+        app:endIconMode="password_toggle"&gt;
+
+        &lt;com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etApiKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:textColor="#FFFFFF" /&gt;
+    &lt;/com.google.android.material.textfield.TextInputLayout&gt;
+
+    &lt;com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSaveApiKey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Salvar API Key" /&gt;
+
+&lt;/LinearLayout&gt;
