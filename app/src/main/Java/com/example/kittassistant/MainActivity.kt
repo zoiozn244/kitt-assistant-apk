@@ -1,7 +1,9 @@
 package com.example.kittassistant
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.speech.RecognitionListener
@@ -13,15 +15,33 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var speechRecognizer: SpeechRecognizer
     private lateinit var tvResultado: TextView
     private lateinit var btnOuvir: Button
+    private lateinit var prefs: SharedPreferences
 
-    // Launcher moderno para pedir a permissão
+    // Cliente HTTP reutilizável
+    private val httpClient = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .writeTimeout(15, TimeUnit.SECONDS)
+        .build()
+
+    // Launcher moderno de permissão
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
@@ -36,21 +56,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main) // Certifique-se de ter esse layout
+        setContentView(R.layout.activity_main)
 
         tvResultado = findViewById(R.id.tvResultado)
         btnOuvir = findViewById(R.id.btnOuvir)
 
-        // Verifica se o dispositivo suporta SpeechRecognizer
+        // SharedPreferences para configuração dinâmica da API
+        prefs = getSharedPreferences("speech_config", Context.MODE_PRIVATE)
+
+        // Verifica se o dispositivo suporta reconhecimento de voz
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-            Toast.makeText(this, "Reconhecimento de voz não disponível neste dispositivo", Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                "Reconhecimento de voz não disponível neste dispositivo",
+                Toast.LENGTH_LONG
+            ).show()
             btnOuvir.isEnabled = false
             return
         }
 
-        // Cria o SpeechRecognizer
+        // Cria e configura o SpeechRecognizer
         speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)
         speechRecognizer.setRecognitionListener(createRecognitionListener())
 
@@ -79,8 +106,6 @@ class MainActivity : AppCompatActivity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault()) // ou "pt-BR"
             putExtra(RecognizerIntent.EXTRA_PROMPT, "Fale agora...")
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-            // Opcional: força o uso do Google
-            // putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false)
         }
 
         try {
@@ -95,25 +120,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun createRecognitionListener(): RecognitionListener {
         return object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) {
-                // Pronto para ouvir
-            }
 
-            override fun onBeginningOfSpeech() {
-                // Começou a falar
-            }
-
-            override fun onRmsChanged(rmsdB: Float) {
-                // Volume da voz (útil para animações de microfone)
-            }
-
-            override fun onBufferReceived(buffer: ByteArray?) {
-                // Buffer de áudio recebido
-            }
+            override fun onReadyForSpeech(params: Bundle?) {}
+            override fun onBeginningOfSpeech() {}
+            override fun onRmsChanged(rmsdB: Float) {}
+            override fun onBufferReceived(buffer: ByteArray?) {}
 
             override fun onEndOfSpeech() {
-                // Terminou de falar
-                tvResultado.text = "Processando..."
+                tvResultado.text = "Processando voz..."
             }
 
             override fun onError(error: Int) {
@@ -131,39 +145,116 @@ class MainActivity : AppCompatActivity() {
                     else -> "Erro desconhecido ($error)"
                 }
                 tvResultado.text = "Erro: $mensagem"
-                Toast.makeText(this@MainActivity, mensagem, Toast.LENGTH_SHORT).show()
             }
 
             override fun onResults(results: Bundle?) {
-                btnOuvir.isEnabled = true
                 val matches = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
-                if (!matches.isNullOrEmpty()) {
-                    val texto = matches[0]
-                    tvResultado.text = texto
-                    // Aqui você pode processar o texto como quiser
-                    // ex: processarComando(texto)
-                } else {
-                    tvResultado.text = "Nenhum resultado"
+
+                if (matches.isNullOrEmpty()) {
+                    tvResultado.text = "Nenhum resultado de voz"
+                    btnOuvir.isEnabled = true
+                    return
                 }
+
+                val textoReconhecido = matches[0]
+                tvResultado.text = "Enviando: \"$textoReconhecido\"..."
+
+                // Chama a API de forma assíncrona
+                enviarTextoParaApi(textoReconhecido)
             }
 
             override fun onPartialResults(partialResults: Bundle?) {
-                // Resultados parciais (opcional)
                 val matches = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
                 if (!matches.isNullOrEmpty()) {
                     tvResultado.text = matches[0]
                 }
             }
 
-            override fun onEvent(eventType: Int, params: Bundle?) {
-                // Eventos adicionais
+            override fun onEvent(eventType: Int, params: Bundle?) {}
+        }
+    }
+
+    /**
+     * Envia o texto reconhecido para a API de forma assíncrona
+     */
+    private fun enviarTextoParaApi(texto: String) {
+        lifecycleScope.launch {
+            try {
+                val resposta = withContext(Dispatchers.IO) {
+                    realizarChamadaHttp(texto)
+                }
+                tvResultado.text = resposta
+            } catch (e: Exception) {
+                tvResultado.text = "Erro na chamada de rede:\n${e.message}"
+            } finally {
+                btnOuvir.isEnabled = true
             }
         }
     }
 
+    /**
+     * Realiza a chamada HTTP.
+     * URL e API Key são lidas dinamicamente do SharedPreferences.
+     */
+    private fun realizarChamadaHttp(texto: String): String {
+        val apiUrl = prefs.getString("api_url", null)
+            ?: throw IllegalStateException("URL da API não configurada (chave: api_url)")
+
+        val apiKey = prefs.getString("api_key", null)
+            ?: throw IllegalStateException("Chave de autenticação não configurada (chave: api_key)")
+
+        // Payload JSON
+        val jsonBody = JSONObject().apply {
+            put("text", texto)
+        }
+
+        val mediaType = "application/json; charset=utf-8".toMediaType()
+        val requestBody = jsonBody.toString().toRequestBody(mediaType)
+
+        val request = Request.Builder()
+            .url(apiUrl)
+            .addHeader("Authorization", "Bearer $apiKey")
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Accept", "application/json")
+            .post(requestBody)
+            .build()
+
+        httpClient.newCall(request).execute().use { response ->
+            val body = response.body?.string() ?: ""
+
+            if (!response.isSuccessful) {
+                throw Exception("HTTP ${response.code}: $body")
+            }
+
+            // Tenta extrair campos comuns de resposta
+            return try {
+                val json = JSONObject(body)
+                when {
+                    json.has("result") -> json.getString("result")
+                    json.has("message") -> json.getString("message")
+                    json.has("response") -> json.getString("response")
+                    else -> body
+                }
+            } catch (e: Exception) {
+                body
+            }
+        }
+    }
+
+    /**
+     * Método auxiliar para configurar a URL e a chave da API em tempo de execução
+     */
+    fun configurarApi(url: String, apiKey: String) {
+        prefs.edit()
+            .putString("api_url", url)
+            .putString("api_key", apiKey)
+            .apply()
+
+        Toast.makeText(this, "Configuração da API salva com sucesso", Toast.LENGTH_SHORT).show()
+    }
+
     override fun onDestroy() {
         super.onDestroy()
-        // Libera o recurso
         if (::speechRecognizer.isInitialized) {
             speechRecognizer.destroy()
         }
