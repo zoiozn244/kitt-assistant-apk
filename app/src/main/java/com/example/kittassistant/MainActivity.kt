@@ -12,18 +12,17 @@ import com.google.android.material.button.MaterialButton
 private const val PREFS_NAME = "ai_prefs"
 private const val KEY_API = "api_key"
 
-private fun Context.getSavedApiKey(): String =
-    getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_API, "") ?: ""
+private fun Context.getSavedApiKey(): String = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_API, "") ?: ""
 
 private fun Context.saveApiKey(key: String) {
     getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().putString(KEY_API, key).apply()
 }
 
-private fun detectarIaAtiva(key: String): String = when {
-    key.startsWith("AIza") ->; "Google Gemini AI"
-    key.startsWith("sk-") ->; "OpenAI / Compatível"
-    key.isNotBlank() ->; "Modelo Personalizado"
-    else ->; "Nenhuma configurada"
+private fun detectaIaAtiva(key: String): String = when {
+    key.startsWith("AIza") -> "Google Gemini AI"
+    key.startsWith("sk-") -> "OPENAI / Compatível"
+    key.isNotBlank() -> "Modelo Personalizado"
+    else -> "Nenhuma configurada"
 }
 
 class MainActivity : AppCompatActivity() {
