@@ -1,4 +1,4 @@
-name:name: Build KITT Overlay APK
+name: Build KITT Overlay APK
 
 on:
   push:
