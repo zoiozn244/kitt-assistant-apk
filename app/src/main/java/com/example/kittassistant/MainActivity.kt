@@ -1,5 +1,6 @@
 package com.example.kittassistent
 
+import com.example.kittassistent.R
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +10,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.example.kittassistent.ApiSettingsActivity
-import com.example.kittassistent.R
+
 
 private const val PREFS_NAME = "ai_prefs"
 private const val KEY_API = "api_key"
