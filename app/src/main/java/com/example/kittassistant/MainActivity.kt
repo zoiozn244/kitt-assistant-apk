@@ -8,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
+import com.example.kittassistent.ApiSettingsActivity
 
 private const val PREFS_NAME = "ai_prefs"
 private const val KEY_API = "api_key"
