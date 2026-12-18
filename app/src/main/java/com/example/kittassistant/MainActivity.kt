@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity() {
             if (apiKey.isBlank()) {
                 Toast.makeText(this, "Configure uma API Key primeiro.", Toast.LENGTH_SHORT).show()
             } else {
-                tvResultado.text = "Ouvindo... (${detectarIaAtiva(apiKey)})"
+                tvResultado.text = "Ouvindo... (${detectaIaAtiva(apiKey)})"
             }
         }
     }
